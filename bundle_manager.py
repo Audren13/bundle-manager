@@ -58,10 +58,23 @@ def discover_modules(base_dir: Path) -> list[dict[str, str]]:
         ("chatbridge", "chatbridge", "Cross-Platform Web & AI CLI/SDK Bridge"),
     ]
     found: list[dict[str, str]] = []
+    seen: set[str] = set()
     for mod_id, rel, desc in candidates:
         p = base_dir / rel
         if p.is_dir() and (p / ".git").exists():
             found.append({"id": mod_id, "rel_path": rel, "description": desc})
+            seen.add(mod_id)
+    mp = base_dir / "devforge" / "plugins.manifest.json"
+    if mp.is_file():
+        pdata = json.loads(mp.read_text(encoding="utf-8"))
+        for plg in pdata.get("plugins", []):
+            pid = str(plg.get("id", ""))
+            if pid and pid not in seen:
+                pdir = (base_dir / "devforge" / str(plg.get("local_path", f"../{pid}"))).resolve()
+                if pdir.is_dir() and (pdir / ".git").exists():
+                    rel_p = pdir.relative_to(base_dir).as_posix()
+                    found.append({"id": pid, "rel_path": rel_p, "description": f"{pid} ForgeTool v1.0 plugin"})
+                    seen.add(pid)
     return found
 
 
