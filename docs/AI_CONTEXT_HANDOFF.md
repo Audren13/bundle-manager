@@ -1,5 +1,5 @@
 bundle_manager (Engineering Workspace & Spec Suite)
-**Generated:** 2026-12-28 22:55 UTC | **Git Branch:** `main`
+**Generated:** 2027-01-01 02:47 UTC | **Git Branch:** `main`
 
 # Mandatory AI Collaboration & Interaction Rules
 
@@ -44,7 +44,7 @@ When the user starts a new conversation by pasting `AI_CONTEXT_HANDOFF.md`, the 
 - Lock down `docs/01_REQUIREMENTS_PROMPT.md` through `docs/04_IMPLEMENTATION_TEST_PLAN.md`, then run `task check`.
 <!-- USER_SESSION_NOTES_END -->
 
-## Active Project Files (37 files)
+## Active Project Files (38 files)
 - `.gitattributes`
 - `.github/workflows/ci.yml`
 - `.gitignore`
@@ -66,6 +66,7 @@ When the user starts a new conversation by pasting `AI_CONTEXT_HANDOFF.md`, the 
 - `docs/SESSION_DELTA.md`
 - `pyproject.toml`
 - `README.md`
+- `RELEASE_NOTES.md`
 - `scripts/sync_docs_and_test.py`
 - `src/bundle_manager/__init__.py`
 - `src/bundle_manager/__main__.py`
