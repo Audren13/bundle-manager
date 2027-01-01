@@ -15,7 +15,7 @@ import zipfile
 
 TOOL_ID = "bundle_manager"
 TOOL_NAME = "Ecosystem Bundle Manager"
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.3.0"
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -168,7 +168,7 @@ def build_bundle(
             if req in by_id and not any(m["id"] == req for m in chosen_mods):
                 chosen_mods.insert(0, by_id[req])
 
-    stage = base_dir / "_bundle_stage"
+    stage = Path(__file__).resolve().parents[3] / ".tmp" / "_bundle_stage"
     if stage.exists():
         shutil.rmtree(stage)
     stage.mkdir(parents=True)
@@ -222,6 +222,8 @@ def build_bundle(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=f"{TOOL_NAME} (ForgeTool v1.0)")
     ap.add_argument("--tool-manifest", action="store_true", help="Print ForgeTool v1.0 JSON manifest and exit")
+    ap.add_argument("--tool-execute", action="store_true", help="Execute in non-interactive ForgeTool mode")
+    ap.add_argument("--dry-run", action="store_true", help="Simulate archive creation without writing files")
     ap.add_argument("--gui", action="store_true", help="Launch interactive configurator")
     ap.add_argument("--base-dir", default=str(REPO_ROOT.parent), help="Root folder containing ecosystem repositories")
     ap.add_argument("--list-modules", action="store_true", help="List available ecosystem modules")

@@ -1,4 +1,4 @@
-# Bundle Manager ? User Guide
+# Bundle Manager - User Guide
 
 ## Quickstart
 
