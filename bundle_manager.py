@@ -42,7 +42,7 @@ def discover_modules(base_dir: Path) -> list[dict[str, str]]:
         ("glxgears", "devforge/tests/my_ws/projects/glxgears", "Reference OpenGL/C++/Conan Project"),
         ("setup_manager", "setup_manager", "Cross-Platform Ecosystem Setup & Pre-Flight Manager"),
         ("bundle_manager", "bundle_manager", "Cross-Platform Ecosystem Bundler & Profile Customizer"),
-        ("sysforge", "sysforge", "OS Hardware, Driver & Maintenance Toolkit"),
+        ("sysforge", "image_manager", "sysforge", "image_manager", "OS Hardware, Driver & Maintenance Toolkit"),
         ("compiler_manager", "compiler_manager", "C/C++ Compiler Provisioner"),
         ("credentials_manager", "credentials_manager", "OS Keyring & SSH Credentials Manager"),
         ("env_manager", "env_manager", "Declarative Environment & PATH Manager"),
