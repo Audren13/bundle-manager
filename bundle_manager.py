@@ -290,18 +290,6 @@ def build_bundle(
         manifest["custom_profile"] = cprof_rel
 
     (stage / "bundle.manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
-    (stage / "Bootstrap-Python.ps1").write_text(BOOTSTRAP_PS1, encoding="utf-8", newline="\n")
-    (stage / "bootstrap-python.sh").write_text(BOOTSTRAP_SH, encoding="utf-8", newline="\n")
-
-    qs = (
-        "# DevForge & SysForge Ecosystem - Portable Bundle\n\n"
-        "## Quick Start\n"
-        "- **Windows:** `powershell -ExecutionPolicy Bypass -File .\\Bootstrap-Python.ps1`\n"
-        "- **Linux / macOS:** `bash ./bootstrap-python.sh`\n"
-        "- **Direct Python Setup (if Python 3.11+ is already installed):**\n"
-        "  `python setup_manager/setup_manager.py --target-root <TargetDir> --bundle-root . --unattended`\n"
-    )
-    (stage / "QUICKSTART.md").write_text(qs, encoding="utf-8", newline="\n")
 
     out_archive.parent.mkdir(parents=True, exist_ok=True)
     if out_archive.exists():
