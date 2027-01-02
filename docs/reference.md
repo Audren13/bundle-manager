@@ -33,7 +33,7 @@ options:
 | Config File | Key Path | Type | Default / Sample | Possible Values | Purpose |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | `bundle_manager/configs/bundle-manager.json` | `tool_id` | `str` | `"bundle_manager"` | Any valid value | Configuration key `tool_id`. |
-| `bundle_manager/configs/bundle-manager.json` | `version` | `str` | `"0.1.0"` | Any valid value | Configuration key `version`. |
+| `bundle_manager/configs/bundle-manager.json` | `version` | `str` | `"0.3.0"` | Any valid value | Configuration key `version`. |
 | `bundle_manager/configs/bundle-manager.json` | `defaults` | `dict` | `{}` | Any valid value | Configuration key `defaults`. |
 | `bundle_manager/configs/google_search_ai_mode.json` | `profile_name` | `str` | `"google_search_ai_mode"` | Any valid value | Configuration key `profile_name`. |
 | `bundle_manager/configs/google_search_ai_mode.json` | `description` | `str` | `"Project-local AI chat inspection snapshot config (<=28 KB split parts in snapshots/)."` | Any valid value | Human-readable summary describing the purpose of this configuration or manifest. |

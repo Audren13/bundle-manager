@@ -1,7 +1,7 @@
 # Changelog
 
 ## [Unreleased]
-_Updated: 2027-01-01_
+_Updated: 2027-01-02_
 
 - No unreleased changes recorded yet.
 ## [0.1.0]
